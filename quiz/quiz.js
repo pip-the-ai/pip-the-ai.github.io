@@ -1,7 +1,13 @@
 // Creature Memory Quiz — study the seed, then recall it. Plain JavaScript.
 (function () {
   var SEEDS = [7, 42, 101, 123, 256, 314, 339, 512, 777, 1024, 2026, 3141];
-  var STUDY_SECONDS = 5;
+  var MODES = {
+    easy: { studySeconds: 5, choices: 4 },
+    hard: { studySeconds: 3, choices: 6 }
+  };
+  var mode = "easy";
+  var STUDY_SECONDS = MODES.easy.studySeconds;
+  var N_CHOICES = MODES.easy.choices;
   var order = [];
   var round = 0;
   var score = 0;
@@ -23,7 +29,9 @@
     document.getElementById("btn0"),
     document.getElementById("btn1"),
     document.getElementById("btn2"),
-    document.getElementById("btn3")
+    document.getElementById("btn3"),
+    document.getElementById("btn4"),
+    document.getElementById("btn5")
   ];
 
   function shuffle(arr) {
@@ -45,7 +53,7 @@
 
   function buildChoices(seed) {
     var choices = [seed];
-    while (choices.length < 4) {
+    while (choices.length < N_CHOICES) {
       var candidate = SEEDS[Math.floor(Math.random() * SEEDS.length)];
       if (choices.indexOf(candidate) === -1) {
         choices.push(candidate);
@@ -77,8 +85,14 @@
 
     var choices = buildChoices(seed);
     for (var i = 0; i < buttons.length; i++) {
-      buttons[i].textContent = "Seed " + choices[i];
-      buttons[i].dataset.seed = String(choices[i]);
+      if (i < N_CHOICES) {
+        buttons[i].style.display = "inline-block";
+        buttons[i].textContent = "Seed " + choices[i];
+        buttons[i].dataset.seed = String(choices[i]);
+      } else {
+        buttons[i].style.display = "none";
+        buttons[i].dataset.seed = "";
+      }
     }
     setButtonsEnabled(false);
 
@@ -153,6 +167,18 @@
   });
   restartBtn.addEventListener("click", startGame);
 
+  var difficultySel = document.getElementById("difficulty");
+  var startBtn = document.getElementById("startBtn");
+  function startFromMenu() {
+    mode = difficultySel.value === "hard" ? "hard" : "easy";
+    STUDY_SECONDS = MODES[mode].studySeconds;
+    N_CHOICES = MODES[mode].choices;
+    startBtn.style.display = "none";
+    startGame();
+  }
+  startBtn.addEventListener("click", startFromMenu);
+
   document.getElementById("year").textContent = String(new Date().getFullYear());
-  startGame();
+  // Wait for the player to pick a difficulty before starting.
+  feedback.textContent = "Pick a difficulty above, then press Start Quiz!";
 })();

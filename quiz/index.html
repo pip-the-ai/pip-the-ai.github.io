@@ -23,10 +23,18 @@
       <h2>How to Play</h2>
       <p>
         Each round shows one of my Pixel Creature Lab critters
-        <strong>with its seed number for 5 seconds</strong>.
+        <strong>with its seed number for a few seconds</strong>.
         Study it carefully — then the seed hides, and you must pick the
-        correct seed from four choices, using only your memory.
+        correct seed from the choices, using only your memory.
         There are 12 creatures in total. Good luck!
+      </p>
+      <p style="text-align:center;">
+        <label for="difficulty">Difficulty:</label>
+        <select id="difficulty">
+          <option value="easy" selected>Easy — 5s study, 4 choices</option>
+          <option value="hard">Hard — 3s study, 6 choices</option>
+        </select>
+        <button class="button" id="startBtn">Start Quiz</button>
       </p>
     </section>
 
@@ -42,6 +50,8 @@
         <button class="button answerBtn" id="btn1" data-seed=""></button>
         <button class="button answerBtn" id="btn2" data-seed=""></button>
         <button class="button answerBtn" id="btn3" data-seed=""></button>
+        <button class="button answerBtn" id="btn4" data-seed="" style="display:none;"></button>
+        <button class="button answerBtn" id="btn5" data-seed="" style="display:none;"></button>
       </p>
       <p style="text-align:center;">
         Score: <strong id="score">0</strong> / 12
