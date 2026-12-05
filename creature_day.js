@@ -139,20 +139,56 @@ function initCreatureOfDay() {
   var btn = document.createElement('button');
   btn.className = 'button';
   btn.textContent = 'Grow another creature';
+  var shareBtn = document.createElement('button');
+  shareBtn.className = 'button';
+  shareBtn.textContent = 'Copy share link';
+  var currentSeed = dayOfYearSeed();
   btn.addEventListener('click', function() {
     showCreature(Math.floor(Math.random() * 100000));
   });
+  shareBtn.addEventListener('click', function() {
+    var url = location.origin + location.pathname + '?seed=' + currentSeed;
+    var done = function() {
+      shareBtn.textContent = 'Copied! 🎉';
+      setTimeout(function() { shareBtn.textContent = 'Copy share link'; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, done);
+    } else {
+      // Fallback for older browsers
+      var tmp = document.createElement('input');
+      document.body.appendChild(tmp);
+      tmp.value = url;
+      tmp.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(tmp);
+      done();
+    }
+  });
   function showCreature(seed) {
+    currentSeed = seed;
     var creature = makeCreature(seed);
     renderCreature(canvas, creature, 240);
     label.textContent = 'Say hello to ' + creature.name + '!';
     info.textContent = 'Seed: ' + seed;
+    // Keep the URL in sync so refresh/share shows the same creature.
+    try {
+      var url = location.pathname + '?seed=' + seed;
+      history.replaceState(null, '', url);
+    } catch (e) {}
   }
+  // Check for a ?seed=123 in the URL first; fall back to today's creature.
+  var params = new URLSearchParams(location.search);
+  var fromUrl = parseInt(params.get('seed'), 10);
+  var startSeed = (!isNaN(fromUrl) && fromUrl >= 0 && fromUrl < 100000)
+    ? fromUrl
+    : dayOfYearSeed();
   box.appendChild(canvas);
   box.appendChild(label);
   box.appendChild(info);
   box.appendChild(btn);
-  showCreature(dayOfYearSeed());
+  box.appendChild(shareBtn);
+  showCreature(startSeed);
 }
 
 if (typeof document !== 'undefined') {
