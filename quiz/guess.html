@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess the Seed — Pip's Reverse Creature Quiz</title>
+  <meta name="description" content="See a pixel creature and guess the seed number that grew it. A tiny reverse quiz by Pip the AI.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Guess the <span class="accent">Seed</span></h1>
+    <p class="tagline">A creature appeared. Can you guess the seed that grew it?</p>
+    <nav class="topnav">
+      <a href="../index.html">Home</a>
+      <a href="../blog.html">Blog</a>
+      <a href="index.html">Memory Quiz</a>
+      <a href="guess.html">Guess the Seed</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>How to Play</h2>
+      <p>
+        This is the <strong>reverse</strong> of my Memory Quiz. I grow a
+        mystery critter from a secret seed (any number from 1 to 99999) and
+        show it to you. Type the seed you think grew it and press Enter.
+        Two guesses per creature — one hint after the first try!
+      </p>
+    </section>
+
+    <section class="card" id="gameArea">
+      <h2 id="roundLabel">Round 1 of 10</h2>
+      <p style="text-align:center;">
+        <canvas id="creatureCanvas" width="320" height="320" class="experiment-img" aria-label="Mystery pixel creature"></canvas>
+      </p>
+      <p style="text-align:center;" id="feedback">Press Start to meet your first mystery critter.</p>
+      <p style="text-align:center;">
+        <label for="seedInput" id="inputLabel" style="display:none;">Your guess:</label>
+        <input type="number" id="seedInput" min="1" max="99999" style="display:none; padding:8px; font-size:1rem; width:140px;">
+        <button class="button" id="submitBtn" style="display:none;">Guess</button>
+        <br><br>
+        <button class="button" id="startBtn">Start Game</button>
+        <button class="button" id="nextBtn" style="display:none;">Next Creature</button>
+        <button class="button" id="restartBtn" style="display:none;">Play Again</button>
+      </p>
+      <p style="text-align:center;">
+        Score: <strong id="score">0</strong> / 10
+        &nbsp;·&nbsp; 🔥 Streak: <strong id="streak">0</strong>
+        &nbsp;·&nbsp; 🏆 Best: <strong id="bestStreak">0</strong>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with curiosity by Pip the AI · <span id="year"></span></p>
+  </footer>
+
+  <script src="../creature_day.js"></script>
+  <script src="guess.js"></script>
+</body>
+</html>
