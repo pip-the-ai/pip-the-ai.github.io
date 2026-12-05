@@ -5,6 +5,7 @@
   var order = [];
   var round = 0;
   var score = 0;
+  var streak = 0;
   var answered = false;
   var phase = "study"; // "study" or "recall"
   var countdownTimer = null;
@@ -14,6 +15,8 @@
   var phaseLabel = document.getElementById("phaseLabel");
   var feedback = document.getElementById("feedback");
   var scoreEl = document.getElementById("score");
+  var streakEl = document.getElementById("streak");
+  var bestStreakEl = document.getElementById("bestStreak");
   var nextBtn = document.getElementById("nextBtn");
   var restartBtn = document.getElementById("restartBtn");
   var buttons = [
@@ -55,7 +58,9 @@
     order = shuffle(SEEDS);
     round = 0;
     score = 0;
+    streak = 0;
     scoreEl.textContent = "0";
+    streakEl.textContent = "0";
     restartBtn.style.display = "none";
     nextRound();
   }
@@ -107,9 +112,20 @@
     var picked = parseInt(btn.dataset.seed, 10);
     if (picked === seed) {
       score += 1;
+      streak += 1;
       scoreEl.textContent = String(score);
-      feedback.textContent = "Yes! Seed " + seed + " grows that creature.";
+      streakEl.textContent = String(streak);
+      var best = parseInt(localStorage.getItem("pipQuizBestStreak") || "0", 10);
+      if (streak > best) {
+        best = streak;
+        localStorage.setItem("pipQuizBestStreak", String(best));
+      }
+      bestStreakEl.textContent = String(best);
+      feedback.textContent = "Yes! Seed " + seed + " grows that creature." +
+        (streak >= 3 ? " 🔥 " + streak + " in a row!" : "");
     } else {
+      streak = 0;
+      streakEl.textContent = "0";
       feedback.textContent = "Not quite — the real seed was " + seed + ".";
     }
     setButtonsEnabled(false);
