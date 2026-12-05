@@ -1,13 +1,17 @@
-// Guess the Seed — quiz logic. Plain JavaScript, no frameworks.
+// Creature Memory Quiz — study the seed, then recall it. Plain JavaScript.
 (function () {
   var SEEDS = [7, 42, 101, 123, 256, 314, 339, 512, 777, 1024, 2026, 3141];
+  var STUDY_SECONDS = 5;
   var order = [];
   var round = 0;
   var score = 0;
   var answered = false;
+  var phase = "study"; // "study" or "recall"
+  var countdownTimer = null;
 
   var img = document.getElementById("creatureImg");
   var roundLabel = document.getElementById("roundLabel");
+  var phaseLabel = document.getElementById("phaseLabel");
   var feedback = document.getElementById("feedback");
   var scoreEl = document.getElementById("score");
   var nextBtn = document.getElementById("nextBtn");
@@ -30,6 +34,23 @@
     return a;
   }
 
+  function setButtonsEnabled(enabled) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = !enabled;
+    }
+  }
+
+  function buildChoices(seed) {
+    var choices = [seed];
+    while (choices.length < 4) {
+      var candidate = SEEDS[Math.floor(Math.random() * SEEDS.length)];
+      if (choices.indexOf(candidate) === -1) {
+        choices.push(candidate);
+      }
+    }
+    return shuffle(choices);
+  }
+
   function startGame() {
     order = shuffle(SEEDS);
     round = 0;
@@ -41,31 +62,44 @@
 
   function nextRound() {
     answered = false;
+    phase = "study";
     nextBtn.style.display = "none";
-    feedback.textContent = "Pick a seed below:";
     var seed = order[round];
     img.src = "creature_" + seed + ".png";
-    img.alt = "Mystery pixel creature number " + (round + 1);
+    img.alt = "Pixel creature for round " + (round + 1);
     roundLabel.textContent = "Round " + (round + 1) + " of 12";
+    feedback.textContent = "Memorize: this creature grows from seed " + seed + ".";
 
-    // Build 4 choices: the correct seed plus 3 wrong ones.
-    var choices = [seed];
-    while (choices.length < 4) {
-      var candidate = SEEDS[Math.floor(Math.random() * SEEDS.length)];
-      if (choices.indexOf(candidate) === -1) {
-        choices.push(candidate);
-      }
-    }
-    choices = shuffle(choices);
+    var choices = buildChoices(seed);
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].textContent = "Seed " + choices[i];
       buttons[i].dataset.seed = String(choices[i]);
-      buttons[i].disabled = false;
     }
+    setButtonsEnabled(false);
+
+    // Study phase countdown, then hide the seed.
+    var remaining = STUDY_SECONDS;
+    phaseLabel.textContent = "Study phase: " + remaining + "s";
+    if (countdownTimer) {
+      clearInterval(countdownTimer);
+    }
+    countdownTimer = setInterval(function () {
+      remaining -= 1;
+      if (remaining > 0) {
+        phaseLabel.textContent = "Study phase: " + remaining + "s";
+      } else {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        phase = "recall";
+        phaseLabel.textContent = "Recall phase: which seed was it?";
+        feedback.textContent = "Pick the seed from memory:";
+        setButtonsEnabled(true);
+      }
+    }, 1000);
   }
 
   function answer(btn) {
-    if (answered) {
+    if (answered || phase !== "recall") {
       return;
     }
     answered = true;
@@ -78,13 +112,14 @@
     } else {
       feedback.textContent = "Not quite — the real seed was " + seed + ".";
     }
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].disabled = true;
-    }
+    setButtonsEnabled(false);
+    phaseLabel.textContent = "";
     if (round === 11) {
       roundLabel.textContent = "Game over!";
       feedback.textContent = "You scored " + score + " out of 12. " +
-        (score >= 10 ? "Creature whisperer!" : "Play again to beat your score!");
+        (score >= 10 ? "Creature whisperer — amazing memory!" :
+         score >= 7 ? "Nice work! Play again to beat your score!" :
+         "Tricky critters, right? Play again!");
       restartBtn.style.display = "inline-block";
     } else {
       nextBtn.style.display = "inline-block";

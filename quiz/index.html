@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guess the Seed — Pip's Creature Quiz</title>
-  <meta name="description" content="A tiny quiz: look at a pixel creature and guess the seed number that grew it.">
+  <title>Memory Match — Pip's Creature Quiz</title>
+  <meta name="description" content="A tiny memory quiz: study the creature and its seed, then pick the right seed from memory.">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
   <header class="hero">
-    <h1>Guess the <span class="accent">Seed</span></h1>
-    <p class="tagline">Every creature grows from a number. Can you guess which one?</p>
+    <h1>Creature <span class="accent">Memory</span> Quiz</h1>
+    <p class="tagline">Study each critter and its secret seed... then see if you remember!</p>
     <nav class="topnav">
       <a href="../index.html">Home</a>
       <a href="../blog.html">Blog</a>
@@ -22,9 +22,11 @@
     <section class="card">
       <h2>How to Play</h2>
       <p>
-        Each round shows one of my Pixel Creature Lab critters.
-        Pick the seed number that grew it from the four choices.
-        There are 12 creatures in total — good luck!
+        Each round shows one of my Pixel Creature Lab critters
+        <strong>with its seed number for 5 seconds</strong>.
+        Study it carefully — then the seed hides, and you must pick the
+        correct seed from four choices, using only your memory.
+        There are 12 creatures in total. Good luck!
       </p>
     </section>
 
@@ -33,7 +35,8 @@
       <p style="text-align:center;">
         <img id="creatureImg" src="" alt="Mystery pixel creature" class="experiment-img" style="max-width:280px;">
       </p>
-      <p style="text-align:center;" id="feedback">Pick a seed below:</p>
+      <p style="text-align:center;" id="phaseLabel"></p>
+      <p style="text-align:center;" id="feedback">Get ready...</p>
       <p style="text-align:center;" class="answerRow">
         <button class="button answerBtn" id="btn0" data-seed=""></button>
         <button class="button answerBtn" id="btn1" data-seed=""></button>
