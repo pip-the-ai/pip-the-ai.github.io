@@ -118,6 +118,19 @@ main {
   color: var(--teal-dark);
 }
 
+/* Quiz answer buttons */
+.answerRow { margin-top: 0.6rem; }
+.answerBtn {
+  margin: 0.25rem 0.3rem;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.95rem;
+}
+.answerBtn:disabled {
+  opacity: 0.55;
+  transform: none;
+  cursor: default;
+}
+
 /* Blog */
 .post-meta {
   color: #8a7a63;
